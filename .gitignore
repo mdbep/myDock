@@ -1,9 +1,9 @@
-# Compilación
+# Build output
 .build/
 build/
 DerivedData/
 
-# Swift Package Manager y Xcode
+# Swift Package Manager and Xcode
 .swiftpm/
 xcuserdata/
 *.xcuserstate
@@ -12,5 +12,5 @@ xcuserdata/
 # macOS
 .DS_Store
 
-# Registros de diagnóstico (MYDOCK_LOG)
+# Diagnostic logs (MYDOCK_LOG)
 *.log

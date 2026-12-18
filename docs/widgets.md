@@ -1,365 +1,371 @@
 # Widgets
 
-Los 22 widgets de myDock: qué enseña cada uno, en qué tamaños, qué se puede configurar y de dónde
-salen los datos.
+The 22 widgets in myDock: what each one shows, in which sizes, what you can configure and where
+the data comes from.
 
-[← Volver al README](../README.md)
+[← Back to the README](../README.md)
 
-- [Cómo funcionan](#cómo-funcionan)
-- [Tiempo y agenda](#tiempo-y-agenda): [Reloj](#reloj) · [Reloj mundial](#reloj-mundial) · [Calendario](#calendario) · [Agenda](#agenda) · [Cuenta atrás](#cuenta-atrás) · [Temporizador](#temporizador)
-- [Datos en vivo](#datos-en-vivo): [Cripto](#cripto) · [Bolsa](#bolsa) · [Divisas](#divisas) · [Tiempo](#tiempo) · [Uso de Claude](#uso-de-claude)
-- [Sistema](#sistema): [Sistema](#sistema-cpu-y-memoria) · [Red](#red) · [Disco](#disco) · [Batería](#batería) · [Sonido](#sonido) · [Cafeína](#cafeína)
-- [Herramientas](#herramientas): [Reproduciendo](#reproduciendo) · [Nota](#nota) · [Portapapeles](#portapapeles) · [Acción rápida](#acción-rápida) · [Foto](#foto)
-- [Resumen](#resumen)
+The app's interface is in Spanish. Each widget is listed with its name in the app first and the
+translation after it; labels in **bold** are quoted as they appear on screen.
 
-## Cómo funcionan
+- [How they work](#how-they-work)
+- [Time and calendar](#time-and-calendar): [Reloj](#reloj-clock) · [Reloj mundial](#reloj-mundial-world-clock) · [Calendario](#calendario-calendar) · [Agenda](#agenda) · [Cuenta atrás](#cuenta-atrás-countdown) · [Temporizador](#temporizador-timer)
+- [Live data](#live-data): [Cripto](#cripto-crypto) · [Bolsa](#bolsa-stocks) · [Divisas](#divisas-currencies) · [Tiempo](#tiempo-weather) · [Uso de Claude](#uso-de-claude-claude-usage)
+- [System](#system): [Sistema](#sistema-cpu-and-memory) · [Red](#red-network) · [Disco](#disco-disk) · [Batería](#batería-battery) · [Sonido](#sonido-sound) · [Cafeína](#cafeína-caffeine)
+- [Tools](#tools): [Reproduciendo](#reproduciendo-now-playing) · [Nota](#nota-note) · [Portapapeles](#portapapeles-clipboard) · [Acción rápida](#acción-rápida-quick-action) · [Foto](#foto-photo)
+- [Summary](#summary)
 
-**Añadir.** Clic derecho en un hueco del Dock → **Añadir widget**, o desde la galería (icono de
-myDock en la barra de menús → **Galería de widgets…**). En la galería puedes buscar, filtrar por
-familia, pulsar **Añadir** o arrastrar la tarjeta al sitio del Dock que quieras.
+## How they work
 
-<img src="images/ajustes-widgets.png" width="560" alt="Galería de widgets">
+**Adding.** Right-click an empty spot on the Dock → **Añadir widget** (Add widget), or use the
+gallery (myDock's menu bar icon → **Galería de widgets…**). In the gallery you can search, filter
+by family, press **Añadir** (Add) or drag the card to the spot on the Dock where you want it.
 
-**Tamaños.** Cada widget ocupa de uno a cuatro huecos: **Compacto**, **Mediano**, **Ancho** y
-**Extra ancho**. No todos tienen los cuatro. Se cambia con clic derecho → **Tamaño**, o desde el
-panel del widget (**Tamaño en el Dock**).
+<img src="images/settings-widgets.png" width="560" alt="Widget gallery">
 
-<img src="images/tamanos-tiempo.png" width="640" alt="El widget Tiempo en sus cuatro tamaños">
+**Sizes.** Each widget takes one to four slots: **Compacto** (Compact), **Mediano** (Medium),
+**Ancho** (Wide) and **Extra ancho** (Extra wide). Not all of them have all four. Change it with
+right-click → **Tamaño** (Size), or from the widget's panel (**Tamaño en el Dock**).
 
-**Un clic abre el panel.** Ahí están el detalle, las opciones y la papelera para quitarlo. Hay tres
-excepciones: **Cafeína** se activa o desactiva con el clic, **Acción rápida** ejecuta su acción (si
-aún no la has configurado, abre el panel), y **Cripto**, **Bolsa** y **Divisas** además de abrir el
-panel piden el precio en ese momento.
+<img src="images/sizes-weather.png" width="640" alt="The Weather widget in its four sizes">
 
-**Clic derecho.** Todos tienen **Configurar…**, **Duplicar**, **Tamaño** y **Quitar widget**.
-Algunos añaden acciones rápidas arriba (por ejemplo, **Empezar** en el Temporizador).
+**One click opens the panel.** That is where the detail, the options and the trash button to
+remove it are. There are three exceptions: **Cafeína** toggles on click, **Acción rápida** runs its
+action (if you have not configured it yet, it opens the panel), and **Cripto**, **Bolsa** and
+**Divisas** fetch the price right then as well as opening the panel.
 
-**Estilo.** En Ajustes → Apariencia → **Estilo de los widgets** eliges entre **Vívido** (cada
-widget con su color, como un icono más) y **Cristal** (se funden con el Dock).
+**Right-click.** All of them have **Configurar…** (Configure), **Duplicar** (Duplicate), **Tamaño**
+(Size) and **Quitar widget** (Remove widget). Some add quick actions on top (for example,
+**Empezar**, Start, on the Timer).
 
-**Actualización.** Un widget solo se actualiza mientras está a la vista: en el Dock, en su panel o
-en la galería.
+**Style.** In Settings → Apariencia → **Estilo de los widgets** (Widget style) you choose between
+**Vívido** (each widget in its own color, like one more icon) and **Cristal** (they blend into the
+Dock).
 
-## Tiempo y agenda
+**Refreshing.** A widget only refreshes while it is visible: on the Dock, in its panel or in the
+gallery.
 
-<img src="images/widgets-tiempo.png" alt="Reloj digital, Reloj analógico, Reloj mundial, Calendario, Cuenta atrás y Temporizador" width="100%">
+## Time and calendar
 
-### Reloj
+<img src="images/widgets-time.png" alt="Digital clock, analog clock, World clock, Calendar, Countdown and Timer" width="100%">
 
-La hora en grande, digital o analógica.
+### Reloj (Clock)
 
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho, Extra ancho |
-| Enseña | Compacto: hora y minutos. Mediano: hora y fecha corta. Ancho: día de la semana y fecha completa. Extra ancho: además, número de semana y día del año |
-| Opciones | **Formato de 24 horas**, **Mostrar segundos**, **Esfera analógica** |
-| Datos | El reloj del Mac |
-
-### Reloj mundial
-
-La hora en varias ciudades a la vez.
+The time in large type, digital or analog.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano, Ancho (por defecto), Extra ancho |
-| Enseña | Tantas ciudades como huecos ocupa: una en compacto, cuatro en extra ancho. Cada una con un sol o una luna según sea de día o de noche allí |
-| Opciones | **Añadir ciudad** (38 ciudades, hasta cuatro), quitar ciudades, **24 h**. El panel indica la diferencia horaria de cada una |
-| Por defecto | Nueva York, Londres y Tokio |
-| Datos | Las zonas horarias del sistema |
+| Sizes | Compact, Medium (default), Wide, Extra wide |
+| Shows | Compact: hours and minutes. Medium: time and short date. Wide: weekday and full date. Extra wide: also the week number and the day of the year |
+| Options | **Formato de 24 horas** (24-hour format), **Mostrar segundos** (Show seconds), **Esfera analógica** (Analog face) |
+| Data | The Mac's clock |
 
-### Calendario
+### Reloj mundial (World clock)
 
-El día de hoy y la semana, de un vistazo.
+The time in several cities at once.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto (por defecto), Mediano, Ancho |
-| Enseña | Compacto: día de la semana y número. Mediano: además, el mes y una tira de la semana con hoy marcado. Ancho: la semana con sus letras y números |
-| Panel | El mes completo y el botón **Abrir Calendario** |
-| Datos | La fecha del sistema. No lee tus eventos, así que no pide permiso |
+| Sizes | Compact, Medium, Wide (default), Extra wide |
+| Shows | As many cities as slots it takes: one in Compact, four in Extra wide. Each with a sun or a moon depending on whether it is day or night there |
+| Options | **Añadir ciudad** (Add city; 38 cities, up to four), remove cities, **24 h**. The panel shows each city's time difference |
+| Default | New York, London and Tokyo |
+| Data | The system's time zones |
+
+### Calendario (Calendar)
+
+Today and the week, at a glance.
+
+| | |
+| --- | --- |
+| Sizes | Compact (default), Medium, Wide |
+| Shows | Compact: weekday and day number. Medium: also the month and a strip of the week with today marked. Wide: the week with its letters and numbers |
+| Panel | The whole month and the **Abrir Calendario** (Open Calendar) button |
+| Data | The system date. It does not read your events, so it asks for no permission |
 
 ### Agenda
 
-Tus próximos eventos del calendario.
+Your upcoming calendar events.
 
 | | |
 | --- | --- |
-| Tamaños | Mediano, Ancho (por defecto), Extra ancho |
-| Enseña | Mediano: el próximo evento. Ancho y Extra ancho: los dos próximos |
-| Panel | Hasta siete eventos de las próximas dos semanas, con hora y lugar, y **Abrir Calendario** |
-| Datos | Los calendarios del sistema (todos). Se actualiza cada dos minutos y cuando cambia un evento |
-| Permiso | **Calendario.** Pulsa el widget → **Conectar calendario**. Solo lee los eventos y no salen del Mac |
+| Sizes | Medium, Wide (default), Extra wide |
+| Shows | Medium: the next event. Wide and Extra wide: the next two |
+| Panel | Up to seven events from the next two weeks, with time and location, and **Abrir Calendario** |
+| Data | The system's calendars (all of them). It refreshes every two minutes and when an event changes |
+| Permission | **Calendar.** Click the widget → **Conectar calendario** (Connect calendar). It only reads the events and they do not leave the Mac |
 
-### Cuenta atrás
+### Cuenta atrás (Countdown)
 
-Los días que faltan para una fecha.
-
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | El número y la unidad (días, horas o minutos). Mediano añade el título y Ancho, la fecha completa. Si la fecha ya pasó, cuenta el tiempo transcurrido |
-| Opciones | Título, **Fecha** (día y hora) y los atajos **Año nuevo**, **Navidad** y **En 30 días** |
-| Por defecto | Año nuevo |
-
-### Temporizador
-
-Pomodoro y cuentas regresivas con un clic.
+The days left until a date.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | Compacto: anillo de progreso y tiempo. Mediano: tiempo, barra y botón de empezar o pausar. Ancho: además, botón de reiniciar |
-| Opciones | **Duración**: 5, 10, 15, 25, 45 o 60 minutos, o cualquier valor de 1 a 600 |
-| Clic derecho | **Empezar** / **Pausar**, **Reiniciar** |
-| Al terminar | Suena un aviso |
-| Ten en cuenta | El temporizador en marcha se pierde al salir de myDock |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | The number and the unit (days, hours or minutes). Medium adds the title and Wide adds the full date. If the date has passed, it counts the time since |
+| Options | Title, **Fecha** (date and time) and the presets **Año nuevo** (New Year), **Navidad** (Christmas) and **En 30 días** (In 30 days) |
+| Default | New Year |
 
-## Datos en vivo
+### Temporizador (Timer)
 
-<img src="images/widgets-datos.png" alt="Cripto, Bolsa, Divisas, Tiempo y Uso de Claude" width="100%">
-
-Cripto, Bolsa y Divisas se actualizan solos cada minuto y al momento con un clic en el widget o
-con **Actualizar** en su panel, que indica hace cuánto se actualizaron.
-
-### Cripto
-
-Precio en vivo de Bitcoin o cualquier cripto.
+Pomodoro and countdowns in one click.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho, Extra ancho |
-| Enseña | Compacto: símbolo, precio abreviado y variación. Mediano y Ancho: precio completo y gráfica. Extra ancho: además, máximo y mínimo |
-| Opciones | Accesos a BTC, ETH, SOL, XRP, ADA y DOGE; **Buscar otra moneda…** (cualquiera de CoinGecko); **Divisa**: EUR, USD o GBP |
-| Por defecto | Bitcoin en euros |
-| Datos | CoinGecko aporta el nombre, la variación de 24 horas y la gráfica de las últimas 36 horas. Su precio gratuito va uno o dos minutos por detrás, así que el precio que se muestra es el de Yahoo Finance. Si CoinGecko limita las peticiones, todo sale de Yahoo Finance |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | Compact: progress ring and time. Medium: time, bar and a start or pause button. Wide: also a reset button |
+| Options | **Duración** (Duration): 5, 10, 15, 25, 45 or 60 minutes, or any value from 1 to 600 |
+| Right-click | **Empezar** / **Pausar** (Start / Pause), **Reiniciar** (Reset) |
+| When it ends | A sound plays |
+| Keep in mind | A running timer is lost when you quit myDock |
 
-<img src="images/detalle-cripto.png" width="420" alt="Panel del widget Cripto">
+## Live data
 
-### Bolsa
+<img src="images/widgets-live.png" alt="Crypto, Stocks, Currencies, Weather and Claude usage" width="100%">
 
-Cotización de una acción o índice.
+Cripto, Bolsa and Divisas refresh by themselves every minute, and right away when you click the
+widget or press **Actualizar** (Refresh) in the panel, which says how long ago they were updated.
 
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho, Extra ancho |
-| Enseña | Lo mismo que Cripto: símbolo, precio, variación y gráfica de la sesión |
-| Opciones | Accesos a AAPL, NVDA, TSLA, MSFT, S&P 500 e IBEX 35; **Buscar empresa o símbolo…** |
-| Por defecto | AAPL |
-| Datos | Yahoo Finance, sesión de hoy. La variación es respecto al cierre anterior y la divisa, la del mercado del valor |
+### Cripto (Crypto)
 
-### Divisas
-
-Tipo de cambio entre dos monedas.
+Live price of Bitcoin or any other crypto.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | El par (por ejemplo, EUR/USD), el tipo de cambio, la variación y la gráfica |
-| Opciones | Dos monedas a elegir entre 16, botón para invertirlas y una calculadora (**Cantidad**) |
-| Por defecto | Euro a dólar |
-| Datos | Yahoo Finance. Es el tipo de mercado: tu banco puede aplicar otro |
+| Sizes | Compact, Medium (default), Wide, Extra wide |
+| Shows | Compact: symbol, abbreviated price and change. Medium and Wide: full price and chart. Extra wide: also the high and the low |
+| Options | Shortcuts to BTC, ETH, SOL, XRP, ADA and DOGE; **Buscar otra moneda…** (Search another coin; any coin on CoinGecko); **Divisa** (Currency): EUR, USD or GBP |
+| Default | Bitcoin in euros |
+| Data | CoinGecko supplies the name, the 24-hour change and the chart of the last 36 hours. Its free price runs a minute or two behind, so the price shown comes from Yahoo Finance. If CoinGecko rate-limits the requests, everything comes from Yahoo Finance |
 
-### Tiempo
+<img src="images/detail-crypto.png" width="420" alt="Crypto widget panel">
 
-Temperatura y previsión de tu ciudad.
+### Bolsa (Stocks)
 
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho, Extra ancho |
-| Enseña | Compacto: icono y temperatura. Mediano: máxima, mínima y ciudad. Ancho: además, el estado del cielo. Extra ancho: además, los tres días siguientes |
-| Panel | Previsión de cinco días |
-| Opciones | **Unidades** (°C o °F) y **Cambiar de ciudad…** |
-| Por defecto | La ciudad se deduce de la zona horaria del Mac (por ejemplo, Madrid si es «Europa/Madrid»). No usa tu ubicación ni pide ese permiso |
-| Datos | Open-Meteo, cada 15 minutos |
-
-<img src="images/detalle-tiempo.png" width="420" alt="Panel del widget Tiempo">
-
-### Uso de Claude
-
-Tokens gastados en Claude Code y cuándo se reinicia tu ventana de cinco horas.
+Quote for a stock or an index.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano, Ancho (por defecto), Extra ancho |
-| Enseña | Compacto: anillo con el tiempo que queda o el porcentaje libre. Mediano: tokens de la ventana y cuándo se reinicia. Ancho: además, los tokens y el coste de hoy. Extra ancho: además, la gráfica de 24 horas |
-| Panel | Respuestas de la ventana, uso de hoy y de los últimos siete días, modelo más usado y gráfica de 24 horas |
-| Opciones | **Tope por ventana**, en millones de tokens. Con tope, el widget enseña el porcentaje libre; sin él, el tiempo |
-| Datos | Suma en tu Mac los tokens de los registros de Claude Code (`~/.claude/projects` y `~/.config/claude/projects`, últimos ocho días). No usa la red ni credenciales. Cada minuto |
+| Sizes | Compact, Medium (default), Wide, Extra wide |
+| Shows | The same as Cripto: symbol, price, change and the session's chart |
+| Options | Shortcuts to AAPL, NVDA, TSLA, MSFT, S&P 500 and IBEX 35; **Buscar empresa o símbolo…** (Search company or symbol) |
+| Default | AAPL |
+| Data | Yahoo Finance, today's session. The change is measured against the previous close, and the currency is that of the stock's market |
+
+### Divisas (Currencies)
+
+Exchange rate between two currencies.
+
+| | |
+| --- | --- |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | The pair (for example, EUR/USD), the rate, the change and the chart |
+| Options | Two currencies chosen from 16, a button to swap them and a calculator (**Cantidad**, Amount) |
+| Default | Euro to US dollar |
+| Data | Yahoo Finance. It is the market rate: your bank may apply a different one |
+
+### Tiempo (Weather)
+
+Temperature and forecast for your city.
+
+| | |
+| --- | --- |
+| Sizes | Compact, Medium (default), Wide, Extra wide |
+| Shows | Compact: icon and temperature. Medium: high, low and city. Wide: also the conditions. Extra wide: also the next three days |
+| Panel | Five-day forecast |
+| Options | **Unidades** (Units; °C or °F) and **Cambiar de ciudad…** (Change city) |
+| Default | The city is guessed from the Mac's time zone (for example, Madrid for "Europe/Madrid"). It does not use your location and does not ask for that permission |
+| Data | Open-Meteo, every 15 minutes |
+
+<img src="images/detail-weather.png" width="420" alt="Weather widget panel">
+
+### Uso de Claude (Claude usage)
+
+Tokens spent in Claude Code and when your five-hour window resets.
+
+| | |
+| --- | --- |
+| Sizes | Compact, Medium, Wide (default), Extra wide |
+| Shows | Compact: a ring with the time left or the percentage free. Medium: the window's tokens and when it resets. Wide: also today's tokens and cost. Extra wide: also the 24-hour chart |
+| Panel | Replies in the window, usage today and over the last seven days, most used model and 24-hour chart |
+| Options | **Tope por ventana** (Cap per window), in millions of tokens. With a cap, the widget shows the percentage free; without one, the time |
+| Data | It adds up, on your Mac, the tokens in the Claude Code logs (`~/.claude/projects` and `~/.config/claude/projects`, last eight days). It uses neither the network nor credentials. Every minute |
 
 > [!NOTE]
-> Anthropic no publica la cuota restante de una suscripción, así que el porcentaje libre se calcula
-> contra el tope que eliges tú. El coste es el equivalente a precios de API, calculado con una
-> tabla orientativa incluida en la app: no es tu factura.
+> Anthropic does not publish the remaining quota of a subscription, so the percentage free is
+> worked out against the cap you choose. The cost is the equivalent at API prices, calculated with
+> an approximate table built into the app: it is not your bill.
 
-<img src="images/tamanos-claude.png" width="640" alt="El widget Uso de Claude en sus cuatro tamaños">
+<img src="images/sizes-claude.png" width="640" alt="The Claude usage widget in its four sizes">
 
-<img src="images/detalle-claude.png" width="380" alt="Panel del widget Uso de Claude">
+<img src="images/detail-claude.png" width="380" alt="Claude usage widget panel">
 
-Las cifras de estas dos imágenes son datos de demostración.
+The figures in these two images are sample data.
 
-## Sistema
+## System
 
-<img src="images/widgets-sistema.png" alt="Sistema, Red, Disco, Batería, Sonido y Cafeína" width="80%">
+<img src="images/widgets-system.png" alt="System, Network, Disk, Battery, Sound and Caffeine" width="80%">
 
-### Sistema (CPU y memoria)
+### Sistema (CPU and memory)
 
-Uso de CPU y memoria en tiempo real.
-
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | Compacto: anillo de CPU. Mediano: barras de CPU y RAM. Ancho: además, la gráfica de CPU del último minuto |
-| Panel | Procesador, memoria en uso y **Abrir Monitor de Actividad** |
-| Datos | Estadísticas del sistema, cada dos segundos |
-
-### Red
-
-Velocidad de bajada y subida ahora mismo.
+CPU and memory usage in real time.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | Bajada y subida. Ancho añade la gráfica de descarga |
-| Panel | Descarga, subida, gráfica del último minuto y **Ajustes de red** |
-| Datos | Suma Wi-Fi y Ethernet, cada dos segundos. No cuenta el tráfico de VPN ni el interno |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | Compact: CPU ring. Medium: CPU and RAM bars. Wide: also the CPU chart for the last minute |
+| Panel | Processor, memory in use and **Abrir Monitor de Actividad** (Open Activity Monitor) |
+| Data | System statistics, every two seconds |
 
-### Disco
+### Red (Network)
 
-Espacio libre en tu Mac.
-
-| | |
-| --- | --- |
-| Tamaños | Compacto (por defecto), Mediano |
-| Enseña | Anillo con los GB libres; Mediano añade la capacidad total. El anillo se pone amarillo por encima del 75 % de uso y rojo por encima del 90 % |
-| Panel | Libre, usado, capacidad y **Gestionar almacenamiento** |
-| Datos | El disco de arranque, como mucho una vez por minuto |
-
-### Batería
-
-Nivel, estado de carga y tiempo restante.
+Download and upload speed right now.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto (por defecto), Mediano, Ancho |
-| Enseña | Compacto: anillo con el porcentaje. Mediano: además, el estado (cargando, conectado, en batería). Ancho: además, el tiempo restante |
-| Panel | Porcentaje, estado, tiempo restante y **Ajustes de batería** |
-| Sin batería | En un Mac de sobremesa enseña un enchufe |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | Download and upload. Wide adds the download chart |
+| Panel | Download, upload, chart of the last minute and **Ajustes de red** (Network settings) |
+| Data | Wi-Fi and Ethernet added together, every two seconds. It does not count VPN or internal traffic |
 
-### Sonido
+### Disco (Disk)
 
-Volumen y silencio sin salir del Dock.
-
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | Compacto: anillo con el volumen. Mediano y Ancho: botón de silencio y una barra que se arrastra para cambiar el volumen sin abrir nada |
-| Panel | Silencio, control de volumen, nombre de la salida de audio y **Ajustes de sonido** |
-| Clic derecho | **Silenciar** / **Activar sonido** |
-| Ten en cuenta | Algunas salidas (ciertos monitores y dispositivos HDMI) no dejan ajustar el volumen desde el Mac |
-
-### Cafeína
-
-Evita que el Mac se duerma con un clic.
+Free space on your Mac.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto (por defecto), Mediano |
-| Clic | Lo activa o lo desactiva directamente |
-| Enseña | Una taza, llena y naranja cuando está activo. Mediano añade desde hace cuánto |
-| Efecto | Mientras está activo, la pantalla no se apaga sola |
-| Ten en cuenta | Se desactiva al salir de myDock. Si tienes varios widgets Cafeína, comparten el mismo estado |
+| Sizes | Compact (default), Medium |
+| Shows | A ring with the free GB; Medium adds the total capacity. The ring turns yellow above 75% used and red above 90% |
+| Panel | Free, used, capacity and **Gestionar almacenamiento** (Manage storage) |
+| Data | The startup disk, at most once a minute |
 
-## Herramientas
+### Batería (Battery)
 
-<img src="images/widgets-herramientas.png" alt="Reproduciendo, Nota y Acción rápida" width="50%">
-
-### Reproduciendo
-
-Carátula y controles de Spotify y Música.
+Level, charging state and time remaining.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano, Ancho (por defecto), Extra ancho |
-| Enseña | Compacto: carátula. Mediano: además, pausa y siguiente. Ancho: además, título y artista. Extra ancho: además, anterior. El fondo toma el color de la carátula |
-| Panel | Carátula, título, artista, álbum, controles y **Abrir Spotify** o **Abrir Música** |
-| Clic derecho | **Reproducir / Pausar**, **Siguiente** |
-| Compatible con | Spotify y Música de Apple. macOS ya no deja a otras apps leer lo que suena en el resto |
-| Permiso | **Automatización**, la primera vez que usas los controles. Sin él, el widget sigue enseñando lo que suena, pero los botones no actúan |
-| Datos | La canción llega por avisos del sistema. La carátula se busca en Spotify (oEmbed) o en iTunes Search |
+| Sizes | Compact (default), Medium, Wide |
+| Shows | Compact: a ring with the percentage. Medium: also the state (charging, plugged in, on battery). Wide: also the time remaining |
+| Panel | Percentage, state, time remaining and **Ajustes de batería** (Battery settings) |
+| No battery | On a desktop Mac it shows a plug |
 
-<img src="images/detalle-musica.png" width="420" alt="Panel del widget Reproduciendo">
+### Sonido (Sound)
 
-### Nota
-
-Un pósit siempre a la vista.
+Volume and mute without leaving the Dock.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho, Extra ancho |
-| Opciones | El texto y seis colores: amarillo, rosa, azul, verde, violeta y oscuro. Botón para copiar la nota |
-| Clic derecho | **Copiar nota** |
-| Ten en cuenta | El texto se guarda sin cifrar en el archivo de configuración. No apuntes contraseñas |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | Compact: a ring with the volume. Medium and Wide: a mute button and a bar you drag to change the volume without opening anything |
+| Panel | Mute, volume control, name of the audio output and **Ajustes de sonido** (Sound settings) |
+| Right-click | **Silenciar** / **Activar sonido** (Mute / Unmute) |
+| Keep in mind | Some outputs (certain displays and HDMI devices) do not let the Mac adjust the volume |
 
-### Portapapeles
+### Cafeína (Caffeine)
 
-Historial de lo último que has copiado.
-
-| | |
-| --- | --- |
-| Tamaños | Compacto, Mediano (por defecto), Ancho |
-| Enseña | Compacto: cuántos elementos hay. Mediano y Ancho: el último texto copiado |
-| Panel | El historial. Un clic en una entrada la vuelve a copiar; también puedes borrar una o todas |
-| Clic derecho | **Borrar historial** |
-| Qué guarda | Solo texto, hasta 30 entradas, y solo en memoria: se borra al salir de myDock. Ignora lo que los gestores de contraseñas marcan como confidencial |
-| Ten en cuenta | Solo registra lo que copias mientras el widget está en el Dock |
-
-### Acción rápida
-
-Lanza un atajo de Atajos, una web o una carpeta.
+Keeps the Mac awake in one click.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto (por defecto), Mediano |
-| Clic | Ejecuta la acción. Si aún no está configurada, abre el panel |
-| Tipos | **Atajo** (uno de la app Atajos), **Web** (una dirección; también `mailto:`) o **Archivo o app** (cualquier archivo, carpeta o app) |
-| Opciones | Nombre, icono (24 a elegir), color (8) y botón **Probar** |
-| Clic derecho | **Ejecutar**. Para volver al panel: **Configurar…** |
+| Sizes | Compact (default), Medium |
+| Click | Turns it on or off directly |
+| Shows | A cup, full and orange when it is on. Medium adds how long it has been on |
+| Effect | While it is on, the display does not turn off by itself |
+| Keep in mind | It turns off when you quit myDock. If you have several Cafeína widgets, they share the same state |
 
-### Foto
+## Tools
 
-Tu imagen favorita, enmarcada en el Dock.
+<img src="images/widgets-tools.png" alt="Now playing, Note and Quick action" width="50%">
+
+### Reproduciendo (Now playing)
+
+Artwork and controls for Spotify and Music.
 
 | | |
 | --- | --- |
-| Tamaños | Compacto (por defecto), Mediano, Ancho |
-| Opciones | **Elegir foto…** y **Quitar** |
-| Ten en cuenta | myDock guarda su propia copia de la imagen, así que puedes mover o borrar el original. La copia de seguridad de myDock no incluye las fotos |
+| Sizes | Compact, Medium, Wide (default), Extra wide |
+| Shows | Compact: artwork. Medium: also pause and next. Wide: also title and artist. Extra wide: also previous. The background takes the color of the artwork |
+| Panel | Artwork, title, artist, album, controls and **Abrir Spotify** or **Abrir Música** (Open Spotify / Open Music) |
+| Right-click | **Reproducir / Pausar** (Play / Pause), **Siguiente** (Next) |
+| Works with | Spotify and Apple Music. macOS no longer lets other apps read what is playing elsewhere |
+| Permission | **Automation**, the first time you use the controls. Without it, the widget still shows what is playing, but the buttons do nothing |
+| Data | The song arrives through system notifications. The artwork is looked up on Spotify (oEmbed) or iTunes Search |
 
-## Resumen
+<img src="images/detail-music.png" width="420" alt="Now playing widget panel">
 
-| Widget | Familia | Tamaños | Por defecto | Red | Permiso |
+### Nota (Note)
+
+A sticky note always in view.
+
+| | |
+| --- | --- |
+| Sizes | Compact, Medium (default), Wide, Extra wide |
+| Options | The text and six colors: yellow, pink, blue, green, purple and dark. A button copies the note |
+| Right-click | **Copiar nota** (Copy note) |
+| Keep in mind | The text is stored unencrypted in the configuration file. Do not write passwords in it |
+
+### Portapapeles (Clipboard)
+
+History of what you copied last.
+
+| | |
+| --- | --- |
+| Sizes | Compact, Medium (default), Wide |
+| Shows | Compact: how many items there are. Medium and Wide: the last text copied |
+| Panel | The history. Clicking an entry copies it again; you can also delete one or all of them |
+| Right-click | **Borrar historial** (Clear history) |
+| What it keeps | Text only, up to 30 entries, and only in memory: it is cleared when you quit myDock. It ignores what password managers mark as confidential |
+| Keep in mind | It only records what you copy while the widget is on the Dock |
+
+### Acción rápida (Quick action)
+
+Runs a shortcut from Shortcuts, a web address or a folder.
+
+| | |
+| --- | --- |
+| Sizes | Compact (default), Medium |
+| Click | Runs the action. If it is not configured yet, it opens the panel |
+| Kinds | **Atajo** (a shortcut from the Shortcuts app), **Web** (an address; `mailto:` works too) or **Archivo o app** (any file, folder or app) |
+| Options | Name, icon (24 to choose from), color (8) and a **Probar** (Test) button |
+| Right-click | **Ejecutar** (Run). To get back to the panel: **Configurar…** |
+
+### Foto (Photo)
+
+Your favorite picture, framed on the Dock.
+
+| | |
+| --- | --- |
+| Sizes | Compact (default), Medium, Wide |
+| Options | **Elegir foto…** (Choose photo) and **Quitar** (Remove) |
+| Keep in mind | myDock keeps its own copy of the image, so you can move or delete the original. myDock's backup does not include the photos |
+
+## Summary
+
+| Widget | Family | Sizes | Default | Network | Permission |
 | --- | --- | :---: | --- | --- | --- |
-| Reloj | Tiempo y agenda | 1–4 | Mediano | — | — |
-| Reloj mundial | Tiempo y agenda | 1–4 | Ancho | — | — |
-| Calendario | Tiempo y agenda | 1–3 | Compacto | — | — |
-| Agenda | Tiempo y agenda | 2–4 | Ancho | — | Calendario |
-| Cuenta atrás | Tiempo y agenda | 1–3 | Mediano | — | — |
-| Temporizador | Tiempo y agenda | 1–3 | Mediano | — | — |
-| Cripto | Datos en vivo | 1–4 | Mediano | CoinGecko, Yahoo Finance | — |
-| Bolsa | Datos en vivo | 1–4 | Mediano | Yahoo Finance | — |
-| Divisas | Datos en vivo | 1–3 | Mediano | Yahoo Finance | — |
-| Tiempo | Datos en vivo | 1–4 | Mediano | Open-Meteo | — |
-| Uso de Claude | Datos en vivo | 1–4 | Ancho | — | — |
-| Sistema | Sistema | 1–3 | Mediano | — | — |
-| Red | Sistema | 1–3 | Mediano | — | — |
-| Disco | Sistema | 1–2 | Compacto | — | — |
-| Batería | Sistema | 1–3 | Compacto | — | — |
-| Sonido | Sistema | 1–3 | Mediano | — | — |
-| Cafeína | Sistema | 1–2 | Compacto | — | — |
-| Reproduciendo | Herramientas | 1–4 | Ancho | Spotify, iTunes (carátulas) | Automatización |
-| Nota | Herramientas | 1–4 | Mediano | — | — |
-| Portapapeles | Herramientas | 1–3 | Mediano | — | — |
-| Acción rápida | Herramientas | 1–2 | Compacto | — | — |
-| Foto | Herramientas | 1–3 | Compacto | — | — |
+| Reloj (Clock) | Time and calendar | 1–4 | Medium | — | — |
+| Reloj mundial (World clock) | Time and calendar | 1–4 | Wide | — | — |
+| Calendario (Calendar) | Time and calendar | 1–3 | Compact | — | — |
+| Agenda | Time and calendar | 2–4 | Wide | — | Calendar |
+| Cuenta atrás (Countdown) | Time and calendar | 1–3 | Medium | — | — |
+| Temporizador (Timer) | Time and calendar | 1–3 | Medium | — | — |
+| Cripto (Crypto) | Live data | 1–4 | Medium | CoinGecko, Yahoo Finance | — |
+| Bolsa (Stocks) | Live data | 1–4 | Medium | Yahoo Finance | — |
+| Divisas (Currencies) | Live data | 1–3 | Medium | Yahoo Finance | — |
+| Tiempo (Weather) | Live data | 1–4 | Medium | Open-Meteo | — |
+| Uso de Claude (Claude usage) | Live data | 1–4 | Wide | — | — |
+| Sistema (CPU and memory) | System | 1–3 | Medium | — | — |
+| Red (Network) | System | 1–3 | Medium | — | — |
+| Disco (Disk) | System | 1–2 | Compact | — | — |
+| Batería (Battery) | System | 1–3 | Compact | — | — |
+| Sonido (Sound) | System | 1–3 | Medium | — | — |
+| Cafeína (Caffeine) | System | 1–2 | Compact | — | — |
+| Reproduciendo (Now playing) | Tools | 1–4 | Wide | Spotify, iTunes (artwork) | Automation |
+| Nota (Note) | Tools | 1–4 | Medium | — | — |
+| Portapapeles (Clipboard) | Tools | 1–3 | Medium | — | — |
+| Acción rápida (Quick action) | Tools | 1–2 | Compact | — | — |
+| Foto (Photo) | Tools | 1–3 | Compact | — | — |
 
-Qué se envía exactamente a cada servicio está en [Permisos y privacidad](permisos-y-privacidad.md#qué-sale-a-la-red).
+Exactly what is sent to each service is in
+[Permissions and privacy](permissions-and-privacy.md#what-goes-over-the-network).

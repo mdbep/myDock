@@ -1,10 +1,10 @@
 #!/bin/bash
-# Desinstala myDock y devuelve el Dock de macOS a como estaba.
+# Uninstalls myDock and puts the macOS Dock back as it was.
 #
-#   ./uninstall.sh                quita la app, su configuración y sus permisos
-#   ./uninstall.sh --keep-config  conserva tu configuración (por si vuelves a instalarlo)
+#   ./uninstall.sh                removes the app, its configuration and its permissions
+#   ./uninstall.sh --keep-config  keeps your configuration (in case you install it again)
 #
-# Antes de borrar nada enseña la lista y pide confirmación. Con --yes no pregunta.
+# Before deleting anything it shows the list and asks for confirmation. With --yes it does not ask.
 set -euo pipefail
 
 BUNDLE_ID="app.mydock.myDock"
@@ -15,7 +15,7 @@ for arg in "$@"; do
         --keep-config) KEEP_CONFIG=1 ;;
         -y|--yes) ASSUME_YES=1 ;;
         -h|--help) sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-        *) echo "Opción desconocida: $arg" >&2; exit 2 ;;
+        *) echo "Unknown option: $arg" >&2; exit 2 ;;
     esac
 done
 
@@ -27,24 +27,24 @@ for candidate in "${MYDOCK_DEST:-/Applications}/myDock.app" "/Applications/myDoc
 done
 CONFIG_DIR="$HOME/Library/Application Support/myDock"
 
-echo "Se va a quitar:"
+echo "This will remove:"
 for app in "${APPS[@]-}"; do [ -n "$app" ] && echo "  • $app"; done
 if [ "$KEEP_CONFIG" = "0" ]; then
-    [ -d "$CONFIG_DIR" ] && echo "  • $CONFIG_DIR (tu Dock: apps, widgets y ajustes)"
-    echo "  • Las preferencias de $BUNDLE_ID"
+    [ -d "$CONFIG_DIR" ] && echo "  • $CONFIG_DIR (your Dock: apps, widgets and settings)"
+    echo "  • The preferences of $BUNDLE_ID"
 fi
-echo "  • Los permisos concedidos a myDock (Grabación de pantalla, Accesibilidad, Calendario, Automatización)"
-echo "Y el Dock de macOS vuelve a mostrarse como antes."
+echo "  • The permissions granted to myDock (Screen Recording, Accessibility, Calendar, Automation)"
+echo "And the macOS Dock will show again as before."
 
 if [ "$ASSUME_YES" = "0" ]; then
-    printf "¿Continuar? [s/N] "
+    printf "Continue? [y/N] "
     read -r answer
-    case "$answer" in s|S|si|sí|Si|Sí|y|Y|yes) ;; *) echo "Cancelado."; exit 0 ;; esac
+    case "$answer" in y|Y|yes|Yes|YES) ;; *) echo "Cancelled."; exit 0 ;; esac
 fi
 
-# 1. Cerrar myDock. Al salir ordenadamente, él mismo restaura el Dock de macOS.
+# 1. Quit myDock. On a clean quit it restores the macOS Dock itself.
 if pgrep -x myDock >/dev/null 2>&1; then
-    echo "▸ Cerrando myDock"
+    echo "▸ Quitting myDock"
     pkill -x myDock || true
     for _ in 1 2 3 4 5 6 7 8 9 10; do
         pgrep -x myDock >/dev/null 2>&1 || break
@@ -52,11 +52,11 @@ if pgrep -x myDock >/dev/null 2>&1; then
     done
 fi
 
-# 2. Si aun así el Dock de macOS sigue escondido por myDock (por ejemplo, tras un cierre forzoso),
-#    se restauran los valores que myDock guardó antes de tocarlos.
+# 2. If the macOS Dock is still hidden by myDock (for example, after a force quit), restore the
+#    values myDock saved before touching them.
 PREFS="$(defaults export "$BUNDLE_ID" - 2>/dev/null || true)"
 if [ -n "$PREFS" ] && printf '%s' "$PREFS" | plutil -extract systemDockBackup xml1 -o /dev/null - 2>/dev/null; then
-    echo "▸ Restaurando el Dock de macOS"
+    echo "▸ Restoring the macOS Dock"
     OLD_HIDE="$(printf '%s' "$PREFS" | plutil -extract systemDockBackup.autohide raw -o - - 2>/dev/null || true)"
     OLD_DELAY="$(printf '%s' "$PREFS" | plutil -extract systemDockBackup.autohide-delay raw -o - - 2>/dev/null || true)"
     case "$OLD_HIDE" in
@@ -72,22 +72,22 @@ if [ -n "$PREFS" ] && printf '%s' "$PREFS" | plutil -extract systemDockBackup xm
     killall Dock 2>/dev/null || true
 fi
 
-# 3. Permisos.
+# 3. Permissions.
 tccutil reset All "$BUNDLE_ID" >/dev/null 2>&1 || true
 
-# 4. La app.
+# 4. The app.
 for app in "${APPS[@]-}"; do
     [ -n "$app" ] || continue
-    echo "▸ Quitando $app"
+    echo "▸ Removing $app"
     rm -rf "$app"
 done
 
-# 5. Configuración y preferencias.
+# 5. Configuration and preferences.
 if [ "$KEEP_CONFIG" = "0" ]; then
     rm -rf "$CONFIG_DIR"
     defaults delete "$BUNDLE_ID" >/dev/null 2>&1 || true
 fi
 
-echo "✓ myDock desinstalado."
-echo "  Si lo tenías en «Abrir al iniciar sesión», macOS puede seguir listándolo en"
-echo "  Ajustes del Sistema → General → Ítems de inicio y extensiones: quítalo ahí con «−»."
+echo "✓ myDock uninstalled."
+echo "  If you had \"open at login\" turned on, macOS may still list it in"
+echo "  System Settings → General → Login Items & Extensions: remove it there with \"−\"."

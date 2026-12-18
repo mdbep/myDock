@@ -1,62 +1,62 @@
-# Contribuir a myDock
+# Contributing to myDock
 
-Gracias por querer mejorar myDock. Esta página explica cómo avisar de un error, proponer una idea
-y enviar un cambio.
+Thanks for wanting to improve myDock. This page explains how to report a bug, propose an idea and
+send a change.
 
-## Avisar de un error
+## Reporting a bug
 
-Abre un aviso en [Issues](https://github.com/mdbep/myDock/issues) con:
+Open an issue in [Issues](https://github.com/mdbep/myDock/issues) with:
 
-- **Versión de macOS** (`sw_vers -productVersion`) y modelo de Mac.
-- **Qué hiciste, qué esperabas y qué pasó.** Los pasos para repetirlo, uno por línea.
-- **Una captura o grabación** si es un fallo visual.
-- **El registro**, si puedes: cierra myDock y ábrelo con el registro activado, repite el fallo y
-  adjunta el archivo.
+- **macOS version** (`sw_vers -productVersion`) and Mac model.
+- **What you did, what you expected and what happened.** The steps to reproduce it, one per line.
+- **A screenshot or recording** if it is a visual bug.
+- **The log**, if you can: quit myDock and open it with logging on, reproduce the bug and attach
+  the file.
 
   ```bash
   MYDOCK_LOG=/tmp/mydock.log /Applications/myDock.app/Contents/MacOS/myDock
   ```
 
 > [!IMPORTANT]
-> Para fallos del fondo de cristal (el fondo no se actualiza, se queda con una imagen antigua),
-> describe lo que ves en pantalla o grábalo con otro dispositivo. Las capturas de pantalla
-> recomponen el cristal y salen bien aunque en pantalla se vea mal.
+> For glass background bugs (the background does not update, or keeps an old image), describe what
+> you see on screen or record it with another device. Screenshots recomposite the glass and look
+> fine even when the screen does not.
 
-Antes de abrir un aviso, mira [Solución de problemas](docs/solucion-de-problemas.md): puede que ya
-esté resuelto.
+Before opening an issue, check [Troubleshooting](docs/troubleshooting.md): it may already be
+solved.
 
-## Proponer una idea
+## Proposing an idea
 
-Abre un aviso contando qué echas en falta y para qué lo usarías. Si es un widget nuevo, indica de
-dónde saldrían los datos: myDock solo usa servicios que no piden clave ni cuenta.
+Open an issue saying what you are missing and what you would use it for. If it is a new widget,
+say where the data would come from: myDock only uses services that need no key and no account.
 
-## Enviar un cambio
+## Sending a change
 
-1. Haz un *fork* y crea una rama a partir de `main`.
-2. Lee [Desarrollo](docs/desarrollo.md): estructura del código, compilación y pruebas.
-3. Compila y prueba el cambio sin tocar tu Dock:
+1. Fork the repository and create a branch from `main`.
+2. Read [Development](docs/development.md): code layout, building and testing.
+3. Build and try the change without touching your own Dock:
 
    ```bash
    ./build.sh
    ```
 
    ```bash
-   build/myDock.app/Contents/MacOS/myDock --snapshot /tmp/prueba.png --lift 110
+   build/myDock.app/Contents/MacOS/myDock --snapshot /tmp/test.png --lift 110
    ```
 
-4. Abre un *pull request* que explique qué cambia y por qué. Si cambia algo visible, adjunta una
-   captura del antes y el después.
+4. Open a pull request that explains what changes and why. If something visible changes, attach a
+   before and after screenshot.
 
-### Criterios
+### Criteria
 
-- **Sin dependencias externas.** El paquete no tiene ninguna y así debe seguir.
-- **Sin claves ni cuentas.** Los datos salen de servicios públicos gratuitos.
-- **Nada sale del Mac sin motivo.** Un widget solo pide a la red lo que necesita para pintarse, y
-  solo mientras está a la vista. Si tu cambio añade una conexión, anótala en
-  [docs/permisos-y-privacidad.md](docs/permisos-y-privacidad.md#qué-sale-a-la-red).
-- **Las interfaces internas de macOS, con alternativa.** Si usas una función no documentada,
-  compruébala al arrancar y deja un comportamiento razonable para cuando no exista. Anótala en la
-  tabla de [Desarrollo](docs/desarrollo.md#interfaces-internas-de-macos).
-- **Interfaz y comentarios en español**, como el resto del código.
-- **Documenta lo que cambias.** Si añades un widget o un ajuste, actualiza
-  [docs/widgets.md](docs/widgets.md) o [docs/uso.md](docs/uso.md).
+- **No external dependencies.** The package has none and should stay that way.
+- **No keys, no accounts.** Data comes from free public services.
+- **Nothing leaves the Mac without a reason.** A widget only asks the network for what it needs to
+  draw itself, and only while it is visible. If your change adds a connection, list it in
+  [docs/permissions-and-privacy.md](docs/permissions-and-privacy.md#what-goes-over-the-network).
+- **Private macOS interfaces need a fallback.** If you use an undocumented function, check for it
+  at launch and leave reasonable behavior for when it is missing. List it in the table in
+  [Development](docs/development.md#private-macos-interfaces).
+- **Match the existing code.** The interface strings and the code comments are in Spanish today.
+- **Document what you change.** If you add a widget or a setting, update
+  [docs/widgets.md](docs/widgets.md) or [docs/usage.md](docs/usage.md).

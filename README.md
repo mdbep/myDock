@@ -1,53 +1,57 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="128" alt="Icono de myDock">
+<img src="docs/images/icon.png" width="128" alt="myDock icon">
 
 # myDock
 
-**Un Dock para macOS con el cristal líquido del sistema y 22 widgets dentro.**
+**A Dock for macOS with the system's Liquid Glass and 22 widgets built in.**
 
-Reloj, tiempo, bolsa, cripto, música, calendario, CPU, batería, notas… en el mismo Dock donde
-están tus apps, y cada uno en varios tamaños.
+Clock, weather, stocks, crypto, music, calendar, CPU, battery, notes… in the same Dock as your
+apps, each in several sizes.
 
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-000000?logo=apple&logoColor=white)
 ![Swift 6.2](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)
-![Sin dependencias](https://img.shields.io/badge/dependencias-ninguna-2ea44f)
-![Interfaz en español](https://img.shields.io/badge/interfaz-español-blue)
+![No dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
+![Spanish UI](https://img.shields.io/badge/UI-Spanish-blue)
 
-[Instalar](#instalación) · [Qué hace](#qué-hace) · [Widgets](#widgets) · [Uso](#uso) · [Documentación](#documentación) · [English](README.en.md)
+[Install](#install) · [What it does](#what-it-does) · [Widgets](#widgets) · [Usage](#usage) · [Documentation](#documentation)
 
-<img src="docs/images/hero.png" alt="myDock con apps, reloj, tiempo, cripto y música" width="100%">
+<img src="docs/images/hero.png" alt="myDock with apps, clock, weather, crypto and music" width="100%">
 
 </div>
 
-## Qué hace
+> [!NOTE]
+> The app's interface is in **Spanish** for now, so the screenshots are too. Throughout the
+> documentation, labels are quoted as they appear in the app, followed by a translation: **Añadir
+> widget** (Add widget).
 
-myDock sustituye al Dock de macOS (o convive con él) y le añade lo que al original le falta:
+## What it does
 
-- **Widgets en el propio Dock.** 22 widgets en cuatro familias, cada uno en hasta cuatro anchos.
-  Un clic abre su detalle y su configuración.
-- **El mismo cristal que el sistema.** Usa el material de cristal líquido de macOS 26, con seis
-  temas, tinte, esquinas y tres materiales de fondo.
-- **Carpetas con buscador.** Cuadrícula o lista, orden, subcarpetas, miniaturas reales y Vista
-  rápida, sin abrir Finder.
-- **Vistas previas de ventanas.** Deja el cursor sobre una app y elige a qué ventana ir, también
-  las minimizadas y las de otros escritorios.
-- **Todo lo que ya hace un Dock.** Magnificación, arrastrar para ordenar, soltar archivos sobre
-  apps, indicadores de apps abiertas, globos de avisos, papelera, ocultación automática, varias
-  pantallas y pantalla completa.
-- **Sin cuentas ni claves.** Los datos en vivo salen de servicios públicos gratuitos. No hay
-  registro, ni telemetría, ni dependencias externas.
+myDock replaces the macOS Dock (or lives alongside it) and adds what the original lacks:
+
+- **Widgets in the Dock itself.** 22 widgets in four families, each up to four slots wide. One
+  click opens its detail and settings.
+- **The same glass as the system.** It uses the macOS 26 Liquid Glass material, with six themes,
+  tint, corner radius and three background materials.
+- **Folders with search.** Grid or list, sorting, subfolders, real thumbnails and Quick Look,
+  without opening Finder.
+- **Window previews.** Rest the pointer on an app and pick the window to jump to, including
+  minimized windows and windows on other desktops.
+- **Everything a Dock already does.** Magnification, drag to reorder, drop files onto apps,
+  running indicators, notification badges, Trash, auto-hide, multiple displays and full screen.
+- **No accounts, no keys.** Live data comes from free public services. No sign-up, no telemetry,
+  no external dependencies.
 
 <div align="center">
-<img src="docs/images/magnify.gif" alt="Magnificación al pasar el cursor por el Dock" width="100%">
+<img src="docs/images/magnify.gif" alt="Magnification as the pointer moves along the Dock" width="100%">
 </div>
 
-## Instalación
+## Install
 
-Necesitas **macOS 26 o posterior** y las herramientas de desarrollo de Apple (Xcode 26 o sus
-herramientas de línea de comandos, que se instalan con `xcode-select --install`).
+You need **macOS 26 or later** and Apple's developer tools (Xcode 26 or its Command Line Tools,
+installed with `xcode-select --install`).
 
-Abre Terminal y ejecuta:
+Open Terminal and run:
 
 ```bash
 git clone https://github.com/mdbep/myDock.git
@@ -61,169 +65,168 @@ cd myDock
 ./install.sh
 ```
 
-El instalador compila myDock (menos de un minuto), lo copia a `/Applications` y lo abre. La
-primera vez importa las apps de tu Dock de macOS y te ofrece ocultarlo. myDock vive en la **barra
-de menús** (icono de Dock): desde ahí se abren los ajustes y se sale.
+The installer builds myDock (under a minute), copies it to `/Applications` and opens it. On first
+launch it imports the apps from your macOS Dock and offers to hide it. myDock lives in the **menu
+bar** (a Dock icon): open the settings and quit from there.
 
-- **Actualizar:** `git pull` y de nuevo `./install.sh`. Conserva tu configuración y tus permisos.
-- **Desinstalar:** `./uninstall.sh`. Devuelve el Dock de macOS a como estaba.
+- **Update:** `git pull`, then `./install.sh` again. Your configuration and permissions are kept.
+- **Uninstall:** `./uninstall.sh`. It puts the macOS Dock back as it was.
 
-Guía paso a paso, opciones, instalación manual y errores frecuentes: **[docs/instalacion.md](docs/instalacion.md)**.
+Step-by-step guide, options, manual install and common errors: **[docs/installation.md](docs/installation.md)**.
 
 > [!NOTE]
-> myDock se distribuye como código fuente y se compila en tu Mac. Así macOS no lo bloquea como
-> «app de un desarrollador no identificado», que es lo que pasa al descargar apps sin notarizar.
+> myDock is distributed as source and built on your Mac. That way macOS does not block it as an
+> "app from an unidentified developer", which is what happens with downloaded apps that are not
+> notarized.
 
 ## Widgets
 
-Añádelos con clic derecho en un hueco del Dock → **Añadir widget**, o desde la galería (icono de la barra de
-menús → **Galería de widgets…**), que tiene buscador y vista previa de cada uno.
+Add them by right-clicking an empty spot on the Dock → **Añadir widget** (Add widget), or from the
+gallery (menu bar icon → **Galería de widgets…**), which has search and a live preview of each one.
 
-**Tiempo y agenda** · Reloj (digital o analógico), Reloj mundial, Calendario, Agenda, Cuenta atrás, Temporizador
+**Time and calendar** · Clock (digital or analog), World clock, Calendar, Agenda, Countdown, Timer
 
-<img src="docs/images/widgets-tiempo.png" alt="Widgets de tiempo y agenda" width="100%">
+<img src="docs/images/widgets-time.png" alt="Time and calendar widgets" width="100%">
 
-**Datos en vivo** · Cripto, Bolsa, Divisas, Tiempo, Uso de Claude
+**Live data** · Crypto, Stocks, Currencies, Weather, Claude usage
 
-<img src="docs/images/widgets-datos.png" alt="Widgets de datos en vivo" width="100%">
+<img src="docs/images/widgets-live.png" alt="Live data widgets" width="100%">
 
-**Sistema** · Sistema (CPU y memoria), Red, Disco, Batería, Sonido, Cafeína
+**System** · CPU and memory, Network, Disk, Battery, Sound, Caffeine
 
-<img src="docs/images/widgets-sistema.png" alt="Widgets de sistema" width="78%">
+<img src="docs/images/widgets-system.png" alt="System widgets" width="78%">
 
-**Herramientas** · Reproduciendo, Nota, Portapapeles, Acción rápida, Foto
+**Tools** · Now playing, Note, Clipboard, Quick action, Photo
 
-<img src="docs/images/widgets-herramientas.png" alt="Widgets de herramientas" width="50%">
+<img src="docs/images/widgets-tools.png" alt="Tools widgets" width="50%">
 
-### Cada widget, en varios tamaños
+### Every widget, in several sizes
 
-Clic derecho en un widget → **Tamaño**, o desde su panel de detalle. Cuanto más ancho, más
-información enseña:
+Right-click a widget → **Tamaño** (Size), or use its detail panel. The wider it is, the more it
+shows:
 
-<img src="docs/images/tamanos-tiempo.png" alt="El widget Tiempo en sus cuatro tamaños" width="72%">
+<img src="docs/images/sizes-weather.png" alt="The Weather widget in its four sizes" width="72%">
 
-<img src="docs/images/tamanos-claude.png" alt="El widget Uso de Claude en sus cuatro tamaños" width="72%">
+<img src="docs/images/sizes-claude.png" alt="The Claude usage widget in its four sizes" width="72%">
 
-### Un clic abre el detalle
+### One click opens the detail
 
 <table>
 <tr>
-<td width="33%"><img src="docs/images/detalle-tiempo.png" alt="Detalle del widget Tiempo: previsión de cinco días"></td>
-<td width="33%"><img src="docs/images/detalle-cripto.png" alt="Detalle del widget Cripto: gráfica y selector de moneda"></td>
-<td width="33%"><img src="docs/images/detalle-musica.png" alt="Detalle del widget Reproduciendo: carátula y controles"></td>
+<td width="33%"><img src="docs/images/detail-weather.png" alt="Weather detail: five-day forecast"></td>
+<td width="33%"><img src="docs/images/detail-crypto.png" alt="Crypto detail: chart and coin picker"></td>
+<td width="33%"><img src="docs/images/detail-music.png" alt="Now playing detail: artwork and controls"></td>
 </tr>
 <tr>
-<td align="center">Tiempo: previsión de cinco días</td>
-<td align="center">Cripto: gráfica, moneda y divisa</td>
-<td align="center">Reproduciendo: carátula y controles</td>
+<td align="center">Weather: five-day forecast</td>
+<td align="center">Crypto: chart, coin and currency</td>
+<td align="center">Now playing: artwork and controls</td>
 </tr>
 </table>
 
-La ficha de cada widget (tamaños, opciones, de dónde salen los datos) está en **[docs/widgets.md](docs/widgets.md)**.
+Each widget's sizes, options and data sources are in **[docs/widgets.md](docs/widgets.md)**.
 
-## Temas y apariencia
+## Themes and appearance
 
-Seis temas cambian de una vez el fondo y el estilo de los widgets. Después puedes retocar cada
-ajuste: tamaño de los iconos, magnificación, separación, posición, material, tinte, esquinas e
-indicador de apps abiertas.
+Six themes change the background and the widget style in one go. After that you can adjust icon
+size, magnification, spacing, position, material, tint, corners and the running indicator.
 
 | | |
 | ---: | --- |
-| **Nativo** | <img src="docs/images/tema-native.png" alt="Tema Nativo" width="100%"> |
-| **Noche** | <img src="docs/images/tema-night.png" alt="Tema Noche" width="100%"> |
-| **Escarcha** | <img src="docs/images/tema-frost.png" alt="Tema Escarcha" width="100%"> |
-| **Aurora** | <img src="docs/images/tema-aurora.png" alt="Tema Aurora" width="100%"> |
-| **Atardecer** | <img src="docs/images/tema-sunset.png" alt="Tema Atardecer" width="100%"> |
-| **Menta** | <img src="docs/images/tema-mint.png" alt="Tema Menta" width="100%"> |
+| **Nativo** | <img src="docs/images/theme-native.png" alt="Nativo theme" width="100%"> |
+| **Noche** | <img src="docs/images/theme-night.png" alt="Noche theme" width="100%"> |
+| **Escarcha** | <img src="docs/images/theme-frost.png" alt="Escarcha theme" width="100%"> |
+| **Aurora** | <img src="docs/images/theme-aurora.png" alt="Aurora theme" width="100%"> |
+| **Atardecer** | <img src="docs/images/theme-sunset.png" alt="Atardecer theme" width="100%"> |
+| **Menta** | <img src="docs/images/theme-mint.png" alt="Menta theme" width="100%"> |
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/ajustes-apariencia.png" alt="Ajustes de apariencia"></td>
-<td width="50%"><img src="docs/images/ajustes-widgets.png" alt="Galería de widgets"></td>
+<td width="50%"><img src="docs/images/settings-appearance.png" alt="Appearance settings"></td>
+<td width="50%"><img src="docs/images/settings-widgets.png" alt="Widget gallery"></td>
 </tr>
 <tr>
-<td align="center">Ajustes → Apariencia</td>
-<td align="center">Ajustes → Widgets</td>
+<td align="center">Settings → Apariencia (Appearance)</td>
+<td align="center">Settings → Widgets</td>
 </tr>
 </table>
 
-## Carpetas
+## Folders
 
-Al pulsar una carpeta del Dock se abre un contenedor con buscador (busca también dentro de las
-subcarpetas), vista de cuadrícula o lista, orden por nombre, fecha, clase o tamaño, navegación por
-subcarpetas, miniaturas reales de imágenes, PDF y vídeos, Vista rápida con la barra espaciadora y
-menú contextual. Los elementos se pueden arrastrar fuera.
+Click a folder on the Dock to open a container with search (it also searches subfolders), grid or
+list view, sorting by name, date, kind or size, subfolder navigation, real thumbnails for images,
+PDFs and videos, Quick Look with the space bar and a context menu. Items can be dragged out.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/carpeta.png" alt="Carpeta en vista de cuadrícula"></td>
-<td width="50%"><img src="docs/images/carpeta-lista.png" alt="Carpeta en vista de lista"></td>
+<td width="50%"><img src="docs/images/folder-grid.png" alt="Folder in grid view"></td>
+<td width="50%"><img src="docs/images/folder-list.png" alt="Folder in list view"></td>
 </tr>
 <tr>
-<td align="center">Cuadrícula</td>
-<td align="center">Lista</td>
+<td align="center">Grid</td>
+<td align="center">List</td>
 </tr>
 </table>
 
-## Uso
+## Usage
 
-| Acción | Resultado |
+| Action | Result |
 | --- | --- |
-| **Clic** en una app | La abre o la trae al frente |
-| **Clic** en un widget | Abre su detalle y su configuración (Cafeína y Acción rápida actúan directamente) |
-| **Clic** en una carpeta | Abre su contenido |
-| **Arrastrar** un elemento | Lo reordena |
-| **Arrastrar hacia arriba** y soltar | Lo quita del Dock |
-| **Soltar** apps, carpetas o archivos en el Dock | Los fija |
-| **Soltar** archivos sobre una app | Los abre con ella |
-| **Soltar** archivos sobre la papelera | Los traslada a la papelera |
-| **Clic derecho** en un hueco del Dock | Añadir widgets y espaciadores, abrir los ajustes |
-| **Clic derecho** en un widget | Tamaño, duplicar, configurar, quitar |
-| **Clic derecho** en una app | Mostrar en Finder, ocultar, salir, forzar salida, quitar del Dock |
-| **Cursor quieto** sobre una app con dos o más ventanas | Vistas previas de sus ventanas |
+| **Click** an app | Opens it or brings it to the front |
+| **Click** a widget | Opens its detail and settings (Caffeine and Quick action act directly) |
+| **Click** a folder | Opens its contents |
+| **Drag** an item | Reorders it |
+| **Drag up** and release | Removes it from the Dock |
+| **Drop** apps, folders or files on the Dock | Pins them |
+| **Drop** files on an app | Opens them with it |
+| **Drop** files on the Trash | Moves them to the Trash |
+| **Right-click** an empty spot on the Dock | Add widgets and spacers, open settings |
+| **Right-click** a widget | Size, duplicate, configure, remove |
+| **Right-click** an app | Show in Finder, hide, quit, force quit, remove from Dock |
+| **Rest the pointer** on an app with two or more windows | Window previews |
 
-Más detalle, con todos los menús y atajos, en **[docs/uso.md](docs/uso.md)**.
+More detail, with every menu and shortcut, in **[docs/usage.md](docs/usage.md)**.
 
-## Permisos y privacidad
+## Permissions and privacy
 
-myDock funciona sin ningún permiso. Solo los pide cuando usas la función que los necesita:
+myDock works with no permissions at all. It only asks when you use the feature that needs one:
 
-| Permiso | Para qué |
+| Permission | What for |
 | --- | --- |
-| Grabación de pantalla | Miniaturas en las vistas previas de ventanas. No salen del Mac ni se guardan |
-| Accesibilidad | Reservar el sitio del Dock bajo las ventanas maximizadas y cerrar ventanas desde las vistas previas |
-| Calendario | Widget Agenda. Solo lectura |
-| Automatización | Controlar Spotify y Música, y vaciar la papelera |
+| Screen Recording | Thumbnails in window previews. They never leave your Mac and are not saved |
+| Accessibility | Keeping maximized windows above the Dock and closing windows from the previews |
+| Calendar | The Agenda widget. Read-only |
+| Automation | Controlling Spotify and Music, and emptying the Trash |
 
-No hay telemetría, cuentas ni claves, y myDock no usa tu ubicación. Los widgets de datos consultan
-servicios públicos (CoinGecko, Yahoo Finance y Open-Meteo, más Spotify e iTunes para las
-carátulas) y envían lo mínimo para responder: un símbolo, una ciudad o el nombre de una canción.
-Qué se envía, a quién y cuándo, sin letra pequeña: **[docs/permisos-y-privacidad.md](docs/permisos-y-privacidad.md)**.
+There is no telemetry, no account and no key, and myDock does not use your location. The data
+widgets query public services (CoinGecko, Yahoo Finance and Open-Meteo, plus Spotify and iTunes
+for artwork) and send the minimum needed to answer: a ticker, a city or a song name. What is sent,
+to whom and when, with no fine print: **[docs/permissions-and-privacy.md](docs/permissions-and-privacy.md)**.
 
-## Documentación
+## Documentation
 
-| Documento | Contenido |
+| Document | Contents |
 | --- | --- |
-| [Instalación](docs/instalacion.md) | Requisitos, instalar, actualizar, desinstalar, instalación manual |
-| [Uso](docs/uso.md) | Gestos, menús, carpetas, vistas previas, ventanas, varias pantallas, ajustes, copia de seguridad |
-| [Widgets](docs/widgets.md) | Los 22 widgets: tamaños, opciones y origen de los datos |
-| [Permisos y privacidad](docs/permisos-y-privacidad.md) | Qué permiso pide cada función y qué sale a la red |
-| [Solución de problemas](docs/solucion-de-problemas.md) | Los fallos más frecuentes y cómo arreglarlos |
-| [Desarrollo](docs/desarrollo.md) | Estructura del código, compilación, firma, pruebas e interfaces internas de macOS |
-| [Contribuir](CONTRIBUTING.md) | Cómo proponer cambios y avisar de errores |
+| [Installation](docs/installation.md) | Requirements, install, update, uninstall, manual install |
+| [Usage](docs/usage.md) | Gestures, menus, folders, previews, windows, displays, settings, backup |
+| [Widgets](docs/widgets.md) | All 22 widgets: sizes, options and data sources |
+| [Permissions and privacy](docs/permissions-and-privacy.md) | What each feature needs and what goes over the network |
+| [Troubleshooting](docs/troubleshooting.md) | Common problems and how to fix them |
+| [Development](docs/development.md) | Code layout, building, signing, testing and private macOS interfaces |
+| [Contributing](CONTRIBUTING.md) | How to report bugs and propose changes |
 
-## Limitaciones conocidas
+## Known limitations
 
-- **Solo macOS 26 o posterior.** Depende del cristal líquido que llegó con esa versión.
-- **Interfaz solo en español**, por ahora.
-- **Sin binario descargable.** Hay que compilarlo (una orden). Repartir la app ya compilada exige
-  firma Developer ID y notarización de Apple.
-- **Usa algunas interfaces internas de macOS** (el cristal del Dock, la detección de pantalla
-  completa, los globos de avisos). Todas se comprueban al arrancar y tienen alternativa, pero una
-  versión futura de macOS podría cambiarlas. Están listadas en [docs/desarrollo.md](docs/desarrollo.md#interfaces-internas-de-macos).
-- **El Dock va en el borde inferior.** No se coloca en los laterales.
+- **macOS 26 or later only.** It depends on the Liquid Glass introduced in that release.
+- **Spanish-only interface**, for now.
+- **No downloadable binary.** You build it (one command). Shipping a prebuilt app requires a
+  Developer ID signature and Apple notarization.
+- **It uses some private macOS interfaces** (the Dock's glass, full-screen detection, badges).
+  Each one is checked at launch and has a fallback, but a future macOS release could change them.
+  They are listed in [docs/development.md](docs/development.md#private-macos-interfaces).
+- **The Dock sits on the bottom edge.** It cannot be placed on the sides.
 
-## Contribuir
+## Contributing
 
-Los avisos de errores y las propuestas son bienvenidos en [Issues](https://github.com/mdbep/myDock/issues).
-Antes de enviar un cambio, lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and proposals are welcome in [Issues](https://github.com/mdbep/myDock/issues). Before
+sending a change, read [CONTRIBUTING.md](CONTRIBUTING.md).
