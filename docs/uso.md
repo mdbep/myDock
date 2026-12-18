@@ -212,10 +212,13 @@ Arriba hay una vista previa en vivo.
 **Restablecer**, junto a «Fondo», devuelve el fondo a sus valores iniciales.
 
 | | |
-| :---: | :---: |
-| <img src="images/tema-native.png" alt="Tema Nativo"><br>Nativo | <img src="images/tema-night.png" alt="Tema Noche"><br>Noche |
-| <img src="images/tema-frost.png" alt="Tema Escarcha"><br>Escarcha | <img src="images/tema-aurora.png" alt="Tema Aurora"><br>Aurora |
-| <img src="images/tema-sunset.png" alt="Tema Atardecer"><br>Atardecer | <img src="images/tema-mint.png" alt="Tema Menta"><br>Menta |
+| ---: | --- |
+| **Nativo** | <img src="images/tema-native.png" alt="Tema Nativo" width="100%"> |
+| **Noche** | <img src="images/tema-night.png" alt="Tema Noche" width="100%"> |
+| **Escarcha** | <img src="images/tema-frost.png" alt="Tema Escarcha" width="100%"> |
+| **Aurora** | <img src="images/tema-aurora.png" alt="Tema Aurora" width="100%"> |
+| **Atardecer** | <img src="images/tema-sunset.png" alt="Tema Atardecer" width="100%"> |
+| **Menta** | <img src="images/tema-mint.png" alt="Tema Menta" width="100%"> |
 
 > [!NOTE]
 > Desde macOS 26.2, el cristal de una ventana quieta se queda con una imagen antigua de lo que

@@ -167,10 +167,13 @@ Six themes change the background and the widget style in one go. After that you 
 size, magnification, spacing, position, material, tint, corners and the running indicator.
 
 | | |
-| :---: | :---: |
-| <img src="docs/images/tema-native.png" alt="Nativo theme"><br>**Nativo** | <img src="docs/images/tema-night.png" alt="Noche theme"><br>**Noche** |
-| <img src="docs/images/tema-frost.png" alt="Escarcha theme"><br>**Escarcha** | <img src="docs/images/tema-aurora.png" alt="Aurora theme"><br>**Aurora** |
-| <img src="docs/images/tema-sunset.png" alt="Atardecer theme"><br>**Atardecer** | <img src="docs/images/tema-mint.png" alt="Menta theme"><br>**Menta** |
+| ---: | --- |
+| **Nativo** | <img src="docs/images/tema-native.png" alt="Nativo theme" width="100%"> |
+| **Noche** | <img src="docs/images/tema-night.png" alt="Noche theme" width="100%"> |
+| **Escarcha** | <img src="docs/images/tema-frost.png" alt="Escarcha theme" width="100%"> |
+| **Aurora** | <img src="docs/images/tema-aurora.png" alt="Aurora theme" width="100%"> |
+| **Atardecer** | <img src="docs/images/tema-sunset.png" alt="Atardecer theme" width="100%"> |
+| **Menta** | <img src="docs/images/tema-mint.png" alt="Menta theme" width="100%"> |
 
 <table>
 <tr>
