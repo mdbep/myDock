@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>myDock</string>
+    <key>CFBundleDisplayName</key>
+    <string>myDock</string>
+    <key>CFBundleIdentifier</key>
+    <string>app.mydock.myDock</string>
+    <key>CFBundleExecutable</key>
+    <string>myDock</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>es</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>26.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>myDock muestra tus próximos eventos en el widget Agenda. Solo los lee y nunca salen de tu Mac.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>myDock muestra tus próximos eventos en el widget Agenda. Solo los lee y nunca salen de tu Mac.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>myDock usa esto para controlar la reproducción de Spotify y Música desde el widget, y para vaciar la papelera cuando se lo pides.</string>
+</dict>
+</plist>
