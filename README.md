@@ -37,6 +37,8 @@ myDock replaces the macOS Dock (or lives alongside it) and adds what the origina
   without opening Finder.
 - **Window previews.** Rest the pointer on an app and pick the window to jump to, including
   minimized windows and windows on other desktops.
+- **Windows minimize into their app.** The window pours into its app's icon in myDock with the
+  macOS genie effect, not into the hidden macOS Dock, and pours back out of it.
 - **Everything a Dock already does.** Magnification, drag to reorder, drop files onto apps,
   running indicators, notification badges, Trash, auto-hide, multiple displays and full screen.
 - **No accounts, no keys.** Live data comes from free public services. No sign-up, no telemetry,
@@ -193,8 +195,8 @@ myDock works with no permissions at all. It only asks when you use the feature t
 
 | Permission | What for |
 | --- | --- |
-| Screen Recording | Thumbnails in window previews. They never leave your Mac and are not saved |
-| Accessibility | Keeping maximized windows above the Dock and closing windows from the previews |
+| Screen Recording | Thumbnails in window previews, and the minimize animation. They never leave your Mac and are not saved |
+| Accessibility | Keeping maximized windows above the Dock, closing windows from the previews, and noticing when you minimize one |
 | Calendar | The Agenda widget. Read-only |
 | Automation | Controlling Spotify and Music, and emptying the Trash |
 

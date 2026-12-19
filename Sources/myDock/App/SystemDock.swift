@@ -12,6 +12,8 @@ enum SystemDock {
 
     static var tileSize: Double? { (value("tilesize") as? NSNumber)?.doubleValue }
     static var isAutoHidden: Bool { (value("autohide") as? NSNumber)?.boolValue ?? false }
+    /// El efecto de minimizar elegido en macOS: "genie" (o nada, que es lo mismo), "scale" o "suck".
+    static var minimizeEffect: String? { value("mineffect") as? String }
 
     // MARK: Importar
 

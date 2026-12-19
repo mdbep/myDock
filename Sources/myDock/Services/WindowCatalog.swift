@@ -104,8 +104,8 @@ enum WindowCatalog {
 
     // MARK: Enfocar y cerrar
 
-    private typealias GetWindowFn = @convention(c) (AXUIElement, UnsafeMutablePointer<CGWindowID>) -> AXError
-    private static let axGetWindow: GetWindowFn? = {
+    typealias GetWindowFn = @convention(c) (AXUIElement, UnsafeMutablePointer<CGWindowID>) -> AXError
+    nonisolated static let axGetWindow: GetWindowFn? = {
         guard let symbol = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "_AXUIElementGetWindow") else { return nil }
         return unsafeBitCast(symbol, to: GetWindowFn.self)
     }()
@@ -127,6 +127,8 @@ enum WindowCatalog {
     static func focus(_ window: AppWindow) {
         let app = NSRunningApplication(processIdentifier: window.pid)
         if let element = axWindow(for: window) {
+            // Una ventana minimizada vuelve volando desde el icono, si hay foto suya.
+            if MinimizeEffect.shared.restore(windowID: window.id, pid: window.pid, element: element) { return }
             AXUIElementSetAttributeValue(element, kAXMinimizedAttribute as CFString, kCFBooleanFalse)
             AXUIElementPerformAction(element, kAXRaiseAction as CFString)
             AXUIElementSetAttributeValue(element, kAXMainAttribute as CFString, kCFBooleanTrue)

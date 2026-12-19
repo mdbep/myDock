@@ -429,6 +429,8 @@ struct DockSettings: Codable, Equatable {
     var windowPreviews = true
     /// Acorta las ventanas maximizadas para que no queden detrás del Dock (pide Accesibilidad).
     var reserveSpace = true
+    /// Al minimizar, la ventana se cuela en el icono de su app en vez de al Dock escondido de macOS.
+    var minimizeToIcon = true
     /// Segundos que tarda en esconderse al apartar el cursor.
     var autoHideDelay = 0.6
     var widgetStyle = WidgetStyle.vivid
@@ -466,6 +468,7 @@ struct DockSettings: Codable, Equatable {
         liveBackground = c.value(.liveBackground, d.liveBackground)
         windowPreviews = c.value(.windowPreviews, d.windowPreviews)
         reserveSpace = c.value(.reserveSpace, d.reserveSpace)
+        minimizeToIcon = c.value(.minimizeToIcon, d.minimizeToIcon)
         autoHideDelay = c.value(.autoHideDelay, d.autoHideDelay)
         widgetStyle = c.value(.widgetStyle, d.widgetStyle)
         showLabels = c.value(.showLabels, d.showLabels)

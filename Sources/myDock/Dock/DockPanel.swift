@@ -92,6 +92,12 @@ final class DockController {
         updateFullScreen()
 
         store.$settings
+            .map(\.minimizeToIcon).removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { _ in MinimizeEffect.shared.update() }
+            .store(in: &cancellables)
+
+        store.$settings
             .map(\.edgeGap).removeDuplicates().dropFirst()
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.reposition() }
@@ -140,6 +146,8 @@ final class DockController {
                 self?.updateFullScreen()
                 self?.updateFence()
                 self?.updateTrash()
+                // Los permisos y el Dock de macOS pueden cambiar con myDock abierto.
+                MinimizeEffect.shared.update()
             }
         }
         RunLoop.main.add(timer, forMode: .common)

@@ -102,6 +102,8 @@ struct TileView: View {
                 value: bounce
             )
             .onChange(of: isLaunching, initial: true) { _, launching in bounce = launching }
+            .scaleEffect(state.landing == tile.id ? 1.13 : 1, anchor: .bottom)
+            .animation(.spring(response: 0.24, dampingFraction: 0.5), value: state.landing == tile.id)
             .overlay(alignment: .topTrailing) {
                 if let badge, !isDragging {
                     let side = max(15, frame.height * 0.3)

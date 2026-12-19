@@ -92,6 +92,14 @@ Most used options:
 The full list is at the top of [`Sources/myDock/App/Debug.swift`](../Sources/myDock/App/Debug.swift).
 `MYDOCK_LOG=/path/file.log` turns on a diagnostic log.
 
+To exercise the minimize animation without touching the mouse, launch the **installed** app (it is
+the one that holds the permissions) with `MYDOCK_MINIMIZE_TEST="window title"`: when a window with
+that title appears, myDock presses its yellow button through Accessibility and follows the same
+path as a real click. `MYDOCK_MINIMIZE_HOLD=10` sets how long the simulated click lasts, in
+milliseconds, `MYDOCK_MINIMIZE_KEY=1` takes the ⌘M path instead, and `MYDOCK_MINIMIZE_RESTORE=1`
+brings the window back two seconds later as a click on the app's icon would. The log lines start
+with `minimize-` and `restore-`.
+
 > [!NOTE]
 > The capture needs the **Screen Recording** permission for the program you launch the binary from
 > (Terminal, your editor…), not for myDock.
@@ -133,6 +141,8 @@ release. All of them are checked at launch and have a fallback:
 | Knowing whether the active desktop is full screen | `SLSCopyManagedDisplaySpaces` | myDock does not hide in full screen |
 | Jumping to a specific window | `_AXUIElementGetWindow` and, without Accessibility, `_SLPSSetFrontProcessWithOptions` | The app is activated without choosing a window |
 | Notification badges | `_LSCopyApplicationInformationItem` from LaunchServices | They are not shown |
+| Minimizing into the app icon | `CGWindowListCreateImage` and `CGWindowListCreateImageFromArray`, which the SDK no longer declares, plus `_AXUIElementGetWindow` | The effect turns itself off and the macOS animation is shown |
+| Genie shape of that effect | `CAMeshTransform` and the `meshTransform` property of `CALayer` | The window copy shrinks in a straight line instead |
 | Trash icon (full or empty) | The images that ship inside `Dock.app` | The standard AppKit icon is used |
 
 About the glass: since macOS 26.2, the glass of a Dock-level window stays on screen with an old

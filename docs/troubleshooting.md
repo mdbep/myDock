@@ -134,6 +134,20 @@ space) and grant **Accessibility**. Keep in mind that it does not act while myDo
 on, that it only acts on the display where the Dock is, and that it leaves alone the windows you
 place by hand.
 
+### Minimized windows do not go into the app icon
+
+- Check that Settings → Comportamiento → Ventanas → **Minimizar hacia el icono de la app**
+  (Minimize into the app icon) is on, and that **Screen Recording** and **Accessibility** both
+  show as granted on that same screen.
+- The macOS Dock has to be hidden (Settings → Comportamiento → General). If it is visible, windows
+  go to it as usual.
+- It acts on the yellow button and on ⌘M. From the Window menu, by double-clicking the title bar,
+  with ⌥ or ⇧ held, or in an app that has no icon in myDock, you see the macOS animation.
+- If the Mac is very busy and the pictures are not ready in time, myDock lets the macOS animation
+  play instead of showing a late one.
+- On the way back, a window comes out of the icon only if it was minimized with this effect since
+  myDock was opened, and you bring it back from myDock (the app's icon or the previews card).
+
 ### myDock does not hide in full screen
 
 Detection uses a private macOS interface. If it fails on your version, myDock stays visible: open

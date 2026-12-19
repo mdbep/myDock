@@ -154,6 +154,33 @@ Windows that reach the bottom edge are shortened so they end just above myDock.
 **Full screen** (green button). myDock hides and comes back when you rest the pointer for a moment
 at the bottom edge, like the macOS Dock. It needs no permissions.
 
+## Minimizing into the app icon
+
+macOS always animates a minimized window towards its own Dock, and offers no way to change where
+it goes. With the system Dock hidden, the window would just slide off the bottom edge. With
+**Minimizar hacia el icono de la app** (Minimize into the app icon; Settings → Comportamiento →
+Ventanas) on, the window pours into its app's icon in myDock instead, with the same genie effect
+macOS uses, and the icon gives a small hop when it lands. It comes back the same way: click the
+app's icon (with all its windows minimized) or pick the window in the previews card, and it pours
+out of the icon to where it was. If you chose the Scale effect in System Settings > Desktop &
+Dock, the window shrinks in a straight line instead.
+
+- It works when you click the yellow button or press ⌘M. Minimizing from the Window menu, by
+  double-clicking the title bar or from a script still shows the macOS animation.
+- It needs the **Screen Recording** and **Accessibility** permissions, and the macOS Dock hidden.
+- It works with several displays, also when the window and myDock are on different ones.
+- ⌥-click (minimize all the windows of the app) and ⇧-click (slow motion) are left to macOS.
+- The app needs an icon in myDock: pinned, or shown as an open app.
+
+- A window comes back out of the icon only if it left with this effect while myDock was open. Windows minimized
+  another way, or restored from the app's own Window menu, come back with the macOS animation.
+
+How it works: myDock cannot stop the macOS animation, so it covers it. For the half second it
+lasts, the screen shows a still picture of itself without the window, and a copy of the window
+moves over it. If anything is not ready in time, you simply see the macOS animation. A minimized
+window cannot be pictured, so myDock keeps the picture it took when the window left and uses it
+for the way back.
+
 ## Hiding the macOS Dock
 
 Settings → Comportamiento → **Ocultar el Dock de macOS** (Hide the macOS Dock). myDock then takes

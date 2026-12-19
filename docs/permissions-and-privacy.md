@@ -25,8 +25,8 @@ and what it stores on your Mac.
 
 | Permission | Feature that needs it | Without it |
 | --- | --- | --- |
-| **Screen Recording** | Window previews (titles and thumbnails) | No previews. Everything else works |
-| **Accessibility** | Reserving the Dock's space · close button in the previews · jumping precisely to a specific window | Maximized windows end up behind the Dock and there is no close button |
+| **Screen Recording** | Window previews (titles and thumbnails) · minimizing into the app icon | No previews, and minimizing shows the macOS animation. Everything else works |
+| **Accessibility** | Reserving the Dock's space · close button in the previews · jumping precisely to a specific window · minimizing into the app icon | Maximized windows end up behind the Dock, there is no close button, and minimizing shows the macOS animation |
 | **Calendar** | The Agenda widget | The widget invites you to connect the calendar |
 | **Automation** (Spotify, Music) | Playback buttons in the Reproduciendo (Now playing) widget | The widget shows what is playing, but the buttons do nothing |
 | **Automation** (Finder) | **Vaciar papelera…** (Empty Trash) | The Trash is not emptied from myDock |
@@ -50,10 +50,15 @@ After you grant Screen Recording or Accessibility, macOS may ask you to reopen m
 
 - **Screen Recording:** myDock captures the windows of the app under the pointer to draw the
   thumbnails. They stay in memory while the card is open: they are not saved to disk and do not
-  leave the Mac.
+  leave the Mac. When you minimize a window with **Minimizar hacia el icono de la app** on, it
+  takes one picture of that window and one of each display and shows them for about half a second
+  to draw the animation. The display pictures are discarded right away; the window's picture
+  stays in memory while the window is minimized, to draw the way back, and is never saved to
+  disk.
 - **Accessibility:** to change the height of windows that reach the bottom edge, to press a
-  window's close button and to bring a specific window to the front. It does not read the contents
-  of windows or what you type.
+  window's close button and to bring a specific window to the front. To minimize into the app
+  icon, it checks whether a click landed on a window's yellow button and watches for ⌘M; no other
+  key is looked at. It does not read the contents of windows or what you type.
 - **Calendar:** it reads the events of the next two weeks. It does not modify or send them.
 - **Automation:** it sends Spotify and Music the play, pause, next and previous commands, and asks
   them what is playing. It sends Finder the command to empty the Trash.

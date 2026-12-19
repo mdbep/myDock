@@ -414,20 +414,22 @@ private struct BehaviorPane: View {
                 ))
                 Toggle("Reservar el sitio del Dock", isOn: $store.settings.reserveSpace)
                     .disabled(store.settings.autoHide)
+                Toggle("Minimizar hacia el icono de la app", isOn: $store.settings.minimizeToIcon)
+                    .disabled(!store.settings.hideSystemDock && !SystemDock.isAutoHidden)
                 TimelineView(.periodic(from: .now, by: 2)) { _ in
-                    if store.settings.windowPreviews {
+                    if store.settings.windowPreviews || store.settings.minimizeToIcon {
                         PermissionRow(
                             title: "Grabación de pantalla",
-                            detail: "Para ver el título y la miniatura de cada ventana.",
+                            detail: "Para ver el título y la miniatura de cada ventana, y para la animación de minimizar.",
                             granted: WindowCatalog.canCapture,
                             stale: WindowCatalog.captureLooksStale,
                             request: WindowCatalog.requestCapture
                         )
                     }
-                    if store.settings.windowPreviews || store.settings.reserveSpace {
+                    if store.settings.windowPreviews || store.settings.reserveSpace || store.settings.minimizeToIcon {
                         PermissionRow(
                             title: "Accesibilidad",
-                            detail: "Para reservar el sitio del Dock y cerrar ventanas desde la vista previa.",
+                            detail: "Para reservar el sitio del Dock, cerrar ventanas desde la vista previa y saber cuándo minimizas una.",
                             granted: WindowCatalog.canControl,
                             stale: WindowCatalog.controlLooksStale,
                             request: WindowCatalog.requestControl
@@ -437,7 +439,7 @@ private struct BehaviorPane: View {
             } header: {
                 Text("Ventanas")
             } footer: {
-                Text("Vistas previas: deja el cursor sobre una app con dos o más ventanas para verlas en vivo y haz clic en una para ir a ella. Reservar el sitio: al maximizar o ajustar una ventana, se queda justo encima de myDock en vez de meterse detrás, como hace macOS con su propio Dock. A pantalla completa, myDock se esconde y vuelve al llevar el cursor al borde inferior. Tras conceder un permiso, macOS puede pedirte que vuelvas a abrir myDock.")
+                Text("Vistas previas: deja el cursor sobre una app con dos o más ventanas para verlas en vivo y haz clic en una para ir a ella. Reservar el sitio: al maximizar o ajustar una ventana, se queda justo encima de myDock en vez de meterse detrás, como hace macOS con su propio Dock. Minimizar hacia el icono: con el Dock de macOS oculto, al pulsar el botón amarillo o ⌘M la ventana se cuela en el icono de su app en myDock con el mismo efecto que en macOS, y vuelve desde él al hacer clic en el icono; necesita los dos permisos. A pantalla completa, myDock se esconde y vuelve al llevar el cursor al borde inferior. Tras conceder un permiso, macOS puede pedirte que vuelvas a abrir myDock.")
             }
 
             Section("Contenido") {

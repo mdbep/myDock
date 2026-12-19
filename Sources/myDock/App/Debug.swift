@@ -52,6 +52,13 @@ enum Debug {
     static let fullScreenOverride: Bool? = ProcessInfo.processInfo.environment["MYDOCK_FULLSCREEN"].map { $0 == "1" }
     /// Solo para pruebas: MYDOCK_STALE=1 muestra la tarjeta de «permiso que no se aplica».
     static let staleOverride: Bool? = ProcessInfo.processInfo.environment["MYDOCK_STALE"].map { $0 == "1" }
+    /// Solo para pruebas: MYDOCK_MINIMIZE_TEST=título minimiza esa ventana como lo haría un clic
+    /// (MYDOCK_MINIMIZE_HOLD=ms: cuánto dura el clic simulado; MYDOCK_MINIMIZE_KEY=1: como ⌘M;
+    /// MYDOCK_MINIMIZE_RESTORE=1: después la restaura como un clic en el icono).
+    static let minimizeProbe = ProcessInfo.processInfo.environment["MYDOCK_MINIMIZE_TEST"]
+    static let minimizeProbeKey = ProcessInfo.processInfo.environment["MYDOCK_MINIMIZE_KEY"] == "1"
+    static let minimizeProbeRestore = ProcessInfo.processInfo.environment["MYDOCK_MINIMIZE_RESTORE"] == "1"
+    static let minimizeProbeHold = ProcessInfo.processInfo.environment["MYDOCK_MINIMIZE_HOLD"].flatMap { Int($0) } ?? 90
     static let adaptiveOverride = ProcessInfo.processInfo.environment["MYDOCK_ADAPTIVE"].flatMap { Int($0) }
     static var stackQuickLook: Bool { CommandLine.arguments.contains("--stackql") }
     static var isSnapshot: Bool { CommandLine.arguments.contains("--snapshot") }

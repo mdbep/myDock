@@ -84,8 +84,8 @@ developer" warning that appears for downloaded apps that are not notarized.
 
    | Permission | What for | Where to grant it |
    | --- | --- | --- |
-   | Screen Recording | Thumbnails in window previews | System Settings → Privacy & Security → Screen & System Audio Recording |
-   | Accessibility | Keeping maximized windows above the Dock, and closing windows from the previews | System Settings → Privacy & Security → Accessibility |
+   | Screen Recording | Thumbnails in window previews, and minimizing into the app icon | System Settings → Privacy & Security → Screen & System Audio Recording |
+   | Accessibility | Keeping maximized windows above the Dock, closing windows from the previews, and minimizing into the app icon | System Settings → Privacy & Security → Accessibility |
    | Calendar | The Agenda widget | macOS asks when you connect the widget |
    | Automation | Controlling Spotify and Music from the widget, and emptying the Trash | macOS asks the first time |
 

@@ -11,6 +11,8 @@ final class DockState: ObservableObject {
     @Published var drop: DropState?
     @Published var pressed: String?
     @Published var launching: Set<String> = []
+    /// Tesela que acaba de recibir una ventana minimizada (da un pequeño salto).
+    @Published var landing: String?
     @Published var poofs: [Poof] = []
     @Published var isHidden = false
     /// El escritorio activo es una app a pantalla completa: el Dock se esconde, como el de macOS.

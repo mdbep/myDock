@@ -80,10 +80,15 @@ enum DockActions {
         }
         let config = NSWorkspace.OpenConfiguration()
         config.activates = true
-        if files.isEmpty {
-            NSWorkspace.shared.openApplication(at: url, configuration: config)
-        } else {
+        if !files.isEmpty {
             NSWorkspace.shared.open(files, withApplicationAt: url, configuration: config)
+        } else if wasRunning, let app = RunningApps.shared.runningApp(for: url), !app.isHidden {
+            // Con todas sus ventanas minimizadas, la última vuelve volando desde el icono.
+            MinimizeEffect.shared.reopen(pid: app.processIdentifier) {
+                NSWorkspace.shared.openApplication(at: url, configuration: config)
+            }
+        } else {
+            NSWorkspace.shared.openApplication(at: url, configuration: config)
         }
     }
 
